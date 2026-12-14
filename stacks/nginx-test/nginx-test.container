@@ -1,6 +1,8 @@
 [Container]
 Image=docker.io/library/nginx:alpine
 PublishPort=127.0.0.1:18080:80
+Network=web-proxy
+Volume=./site.conf:/etc/nginx/conf.d/default.conf:ro
 
 [Service]
 Restart=on-failure

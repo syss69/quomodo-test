@@ -4,6 +4,9 @@ PublishPort=127.0.0.1:18081:8000
 Environment=DJANGO_DEBUG=false
 Environment=SQLITE_PATH=/app/data/db.sqlite3
 Secret=vpnsellsite-django-key,type=env,target=DJANGO_SECRET_KEY
+Environment=TRAEFIK_HOST=vpn.trajetico.space
+Network=web-proxy
+NetworkAlias=vpnsellsite
 
 [Service]
 Restart=on-failure
