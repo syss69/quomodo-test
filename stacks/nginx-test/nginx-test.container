@@ -1,0 +1,9 @@
+[Container]
+Image=docker.io/library/nginx:alpine
+PublishPort=127.0.0.1:18080:80
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
