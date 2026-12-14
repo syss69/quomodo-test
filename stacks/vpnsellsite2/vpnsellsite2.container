@@ -1,0 +1,14 @@
+[Container]
+Image=ghcr.io/syss69/vpnsellsite:latest
+PublishPort=127.0.0.1:18082:8000
+Environment=DJANGO_DEBUG=false
+Environment=TRAEFIK_HOST=svyaz.trajetico.space
+Environment=SQLITE_PATH=/app/data/db.sqlite3
+Volume=vpnsellsite-2-data:/app/data:U
+Secret=vpnsellsite-2-django-key,type=env,target=DJANGO_SECRET_KEY
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
